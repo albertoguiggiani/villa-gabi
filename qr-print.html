@@ -9,13 +9,13 @@
   <link rel="icon" href="assets/villa-gabi-icon.png">
   <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="print.css?v=3">
-  <script src="content.js?v=3"></script>
+  <script src="content.js?v=5"></script>
   <script src="common.js?v=3"></script>
 </head>
 <body>
   <main>
     <h1><img src="assets/villa-gabi.webp" width="1400" height="933" alt="Villa Gabi"></h1>
-    <a class="code"><img src="assets/guide-qr.svg" alt="QR"></a>
+    <a class="code"><img src="assets/guide-qr.svg?v=2" alt="QR"></a>
     <div class="lines"></div>
     <a class="url"></a>
   </main>
@@ -34,7 +34,7 @@
     }
     const url = document.querySelector(".url");
     url.href = property.url;
-    url.textContent = property.url.replace("https://", "");
+    url.textContent = property.url.replace("https://", "").replace(/\/$/, "");
     const button = document.querySelector("button");
     button.textContent = card.button;
     button.onclick = () => window.print();

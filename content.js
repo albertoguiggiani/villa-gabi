@@ -13,7 +13,7 @@ function guideContent(language) {
     email: "villagabilucca@gmail.com",
     registration: "CIN IT046007C2BRXEY43M · CIR 046007LTN0792",
     // The print QR in assets/guide-qr.svg encodes this exact URL.
-    url: "https://albertoguiggiani.github.io/villa-gabi/",
+    url: "https://guide.villagabi.it/",
   };
 
   const waste = recyclingContent(t);

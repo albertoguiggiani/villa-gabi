@@ -1,6 +1,8 @@
-# Villa Gabi · Lucca
+# Villa Gabi · Guest guide
 
-[Guest guide](https://albertoguiggiani.github.io/villa-gabi/) · [Recycling guide](https://albertoguiggiani.github.io/villa-gabi/recycling.html) · [Printable QR card](https://albertoguiggiani.github.io/villa-gabi/qr-print.html)
+[Guest guide](https://guide.villagabi.it/) · [Recycling guide](https://guide.villagabi.it/recycling.html) · [Printable QR card](https://guide.villagabi.it/qr-print.html)
+
+This repository serves `guide.villagabi.it`. The [Villa Gabi homepage](https://villagabi.it/) lives in [villa-gabi-home](https://github.com/albertoguiggiani/villa-gabi-home). Keep the guide QR codes pointing directly to the guide so the homepage can change independently.
 
 The guide is a static site in English, Italian, German, French and Spanish. Open `index.html` in a browser to preview it. No build, package installation or server is required. GitHub Pages publishes the root of `main`. Keep `.nojekyll` at the root so Pages serves these files without Jekyll processing.
 
