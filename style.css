@@ -57,15 +57,16 @@ header {
 #languages { flex: none; font-size: .84rem; font-weight: 650; color: var(--blue); }
 #languages .icon { display: none; }
 #languages button { min-width: 44px; min-height: 44px; border-radius: 50%; position: relative; }
-#languages button[aria-pressed=true] { color: white; }
-#languages button[aria-pressed=true]::before {
+#languages button::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 4px;
-  background: var(--blue);
   border-radius: 50%;
 }
+#languages button[aria-pressed=false]::before { box-shadow: inset 0 0 0 1px #acc1ca; }
+#languages button[aria-pressed=true] { color: white; }
+#languages button[aria-pressed=true]::before { background: var(--blue); }
 @media (max-width: 23.25rem) {
   :root { --header: 5.25rem; }
   .bar { flex-direction: column; justify-content: center; gap: 0; padding-top: .35rem; }
