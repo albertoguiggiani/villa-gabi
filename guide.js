@@ -91,7 +91,7 @@ function setupWifi({ wifi, message }, contact) {
 
 startGuide((data, tel, contact) => {
   const { property, wifi } = data;
-  document.title = property.name + " · " + data.title;
+  document.title = `${property.name} · ${data.location} · ${data.title}`;
   $(".greeting").innerHTML = `
     <h1><em>${data.welcome}</em> ${property.name}</h1>
     <a href="${property.maps}">${icon("pin")}${data.location}</a>`;

@@ -23,13 +23,7 @@ function guideContent(language) {
     language: t("Language", "Lingua", "Sprache", "Langue", "Idioma"),
     title: t("Guest guide", "Guida per gli ospiti", "Gästeführer", "Guide de séjour", "Guía para huéspedes"),
     welcome: t("Welcome to", "Benvenuti a", "Willkommen in der", "Bienvenue à la", "Bienvenidos a"),
-    location: t(
-      "Capannori, Lucca · Tuscany",
-      "Capannori, Lucca · Toscana",
-      "Capannori, Lucca · Toskana",
-      "Capannori, Lucca · Toscane",
-      "Capannori, Lucca · Toscana"
-    ),
+    location: "Lucca · " + t("Tuscany", "Toscana", "Toskana", "Toscane", "Toscana"),
     actions: t("Quick actions", "Azioni rapide", "Schnellzugriff", "Accès rapide", "Accesos rápidos"),
     whatsapp: "WhatsApp",
     message: t(
@@ -331,7 +325,7 @@ function recyclingContent(t) {
   const bin = t("Whole bin", "Bidone intero", "Ganze Tonne", "Bac entier", "Cubo entero");
   return {
     title: t("Trash & recycling", "Raccolta differenziata", "Mülltrennung", "Tri des déchets", "Residuos y reciclaje"),
-    service: "Capannori · ASCIT",
+    service: "ASCIT",
     guide: t("Back to the guide", "Torna alla guida", "Zurück zum Gästeführer", "Retour au guide", "Volver a la guía"),
     sorting: t("Sorting", "Come separare", "Abfall sortieren", "Tri", "Cómo separar"),
     matches: count => t(

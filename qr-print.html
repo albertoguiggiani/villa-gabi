@@ -8,13 +8,14 @@
   <title>Villa Gabi · QR</title>
   <link rel="icon" href="assets/villa-gabi-icon.png">
   <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="print.css?v=3">
-  <script src="content.js?v=5"></script>
-  <script src="common.js?v=3"></script>
+  <link rel="stylesheet" href="print.css?v=4">
+  <script src="content.js?v=6"></script>
+  <script src="common.js?v=4"></script>
 </head>
 <body>
   <main>
     <h1><img src="assets/villa-gabi.webp" width="1400" height="933" alt="Villa Gabi"></h1>
+    <p class="location" lang="en"></p>
     <a class="code"><img src="assets/guide-qr.svg?v=2" alt="QR"></a>
     <div class="lines"></div>
     <a class="url"></a>
@@ -25,6 +26,7 @@
     document.documentElement.lang = language;
     const { property, print: card } = guideContent(language);
     document.querySelector("h1 img").alt = property.name;
+    document.querySelector(".location").textContent = guideContent("en").location;
     document.querySelector(".code").href = property.url;
     for (const [lang, text] of Object.entries(card.lines)) {
       const line = document.createElement("p");

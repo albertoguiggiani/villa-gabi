@@ -93,7 +93,7 @@ function startGuide(renderPage) {
     renderPage(data, tel, contact);
     updateCollection(data.waste);
     $("footer .wrap").innerHTML = `
-      <div><strong>${property.name}</strong><a href="${property.maps}">${property.address}</a></div>
+      <div><strong>${property.name}</strong><a href="${property.maps}">${data.location}</a></div>
       <div><strong>${data.contact}</strong>
         <a href="${tel}">${property.phone}</a><a href="mailto:${property.email}">${property.email}</a></div>
       <a class="back" href="#top">${data.back} ${icon("chevron")}</a>

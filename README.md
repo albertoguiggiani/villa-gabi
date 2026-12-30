@@ -1,4 +1,4 @@
-# Villa Gabi · Guest guide
+# Villa Gabi · Lucca · Tuscany
 
 [Guest guide](https://guide.villagabi.it/) · [Recycling guide](https://guide.villagabi.it/recycling.html) · [Printable QR card](https://guide.villagabi.it/qr-print.html)
 
@@ -13,6 +13,8 @@ Edit `content.js`. It holds the property information, translations and print cap
 Guests can choose a language at the top of either page. The guide remembers the selection in the browser. On a first visit it checks the browser’s preferred languages and falls back to English. To share a particular language, append `?lang=en`, `?lang=it`, `?lang=de`, `?lang=fr` or `?lang=es` to the guide or recycling URL.
 
 Everything published here, including Git history, is public. Use only the dedicated property contacts. Keep guest records, personal contacts, security instructions and private credentials out of the repository.
+
+Use Lucca and the localized name for Tuscany on the guide, and “Lucca · Tuscany” on the multilingual print cards. Keep Capannori in the emergency address, map destinations and Junker instructions so guests get the right local information.
 
 ### Recycling
 

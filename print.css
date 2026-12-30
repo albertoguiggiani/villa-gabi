@@ -24,6 +24,14 @@ main {
 }
 h1 { margin: 0; font-size: 1em; }
 h1 img { display: block; width: 15.25em; height: auto; filter: brightness(1.07); }
+.location {
+  position: relative;
+  margin: -.65em 0 .25em;
+  font-size: .78em;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
 .code, .code img { display: block; width: 16.5em; }
 .lines { text-align: center; font: 1.3em/1.28 var(--serif); }
 .lines::before, .lines::after {
