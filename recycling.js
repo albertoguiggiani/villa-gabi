@@ -36,6 +36,12 @@ function binGuide({ waste, message }, contact) {
       <p>${icon("house")}${waste.kitchen}</p>
       <p>${icon("dustbin")}${waste.outside}</p>
     </div>
+    <aside id="junker" aria-labelledby="junker-title">
+      <p><strong id="junker-title">${waste.junker.title}</strong> · ${waste.junker.tip}</p>
+      <div>${waste.junker.stores.map(([name, url]) =>
+        `<a href="${url}" aria-label="${name} · ${waste.junker.title}">${name} ${icon("external")}</a>`
+      ).join("")}</div>
+    </aside>
     <label class="find-item">
       ${icon("search")}<span class="visually-hidden">${waste.search}</span>
       <input type="search" placeholder="${waste.example}" autocomplete="off">

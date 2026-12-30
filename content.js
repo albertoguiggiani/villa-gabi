@@ -419,6 +419,20 @@ function recyclingContent(t) {
       "À l’extérieur, vous trouverez des bacs pour le verre, les emballages, le papier et les biodéchets.",
       "Fuera hay contenedores para el vidrio, los envases, el papel y los residuos orgánicos."
     ),
+    junker: {
+      title: t("Junker app", "App Junker", "Junker-App", "Appli Junker", "App Junker"),
+      tip: t(
+        "Select Capannori, then scan a barcode or search by name to find the right bin.",
+        "Scegliete Capannori. Per trovare il bidone giusto, scansionate il codice a barre o cercate il prodotto per nome.",
+        "Wählen Sie Capannori. Per Barcode-Scan oder Produktsuche finden Sie die richtige Tonne.",
+        "Choisissez Capannori. Pour trouver le bon bac, scannez le code-barres ou cherchez le produit par son nom.",
+        "Elijan Capannori. Para encontrar el contenedor adecuado, escaneen el código de barras o busquen por nombre."
+      ),
+      stores: [
+        ["App Store", "https://apps.apple.com/app/id982194860"],
+        ["Google Play", "https://play.google.com/store/apps/details?id=it.giunko.junker"],
+      ],
+    },
     search: t("Find an item", "Cerca un rifiuto", "Abfall suchen", "Rechercher un déchet", "Buscar un residuo"),
     example: t(
       "Try “pizza” or “foil”",

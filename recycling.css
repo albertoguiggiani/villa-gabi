@@ -77,6 +77,15 @@
 #sorting { margin-block: 2.4rem 1rem; }
 #sorting h2 { font-size: clamp(2.05rem, 5.3vw, 2.6rem); }
 .bin-locations { display: grid; gap: .85rem; margin-bottom: 1.3rem; }
+#junker {
+  margin-bottom: 1rem;
+  padding-left: .9rem;
+  border-left: 3px solid #b6ccce;
+  font-size: .93rem;
+}
+#junker strong, #junker a { color: var(--blue); }
+#junker div { display: flex; flex-wrap: wrap; column-gap: 1.3rem; }
+#junker a { display: inline-flex; align-items: center; gap: .2rem; min-height: 44px; font-weight: 600; }
 .find-item {
   margin-bottom: 1rem;
   border: 1px solid #839396;
@@ -167,6 +176,8 @@ mark { background: #ffecab; color: inherit; }
   .housekeeping { margin-top: 1.4rem; }
   .housekeeping p + p { padding-left: 2rem; border-left: 1px solid #bdcecf; }
   #sorting { margin-top: 3rem; }
+  #junker { display: flex; align-items: center; gap: 1.5rem; justify-content: space-between; }
+  #junker div { flex: none; }
   .find-item { margin-block: 1.75rem 1.1rem; }
   .bin summary { gap: 1.2rem; padding: 1.05rem 1.45rem; }
   .bin summary strong { font-size: 1.55rem; }
