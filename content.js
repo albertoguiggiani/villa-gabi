@@ -17,6 +17,7 @@ function guideContent(language) {
     url: "https://albertoguiggiani.github.io/villa-gabi/",
   };
 
+  const waste = recyclingContent(t);
   return {
     property,
     languages: { en: "English", it: "Italiano", de: "Deutsch" },
@@ -78,23 +79,7 @@ function guideContent(language) {
       ],
     },
 
-    waste: {
-      title: t("Trash & recycling", "Raccolta differenziata", "Mülltrennung"),
-      subtitle: t("Bins & collection days", "Contenitori e giorni di raccolta", "Tonnen und Abholtage"),
-      service: "Capannori · ASCIT",
-      bin: t("Bin", "Rifiuto", "Abfallart"),
-      day: t("Pickup day", "Giorno di ritiro", "Abholtag"),
-      // Each row is the translated description, Italian bin label and pickup day.
-      // Replace pending with e.g. t("Monday", "Lunedì", "Montag") when confirmed.
-      bins: [
-        [t("Organic", "Organico", "Bioabfall"), "Organico", pending],
-        [t("Paper", "Carta", "Papier"), "Carta", pending],
-        [t("Plastic & cans", "Plastica e lattine", "Kunststoff und Dosen"), "Multimateriale", pending],
-        [t("Glass", "Vetro", "Glas"), "Vetro", pending],
-        [t("Residual", "Indifferenziato", "Restmüll"), "Indifferenziato", pending],
-      ],
-      dropOff: [t("Where to leave the bins", "Dove lasciare i contenitori", "Abstellort der Tonnen"), pending],
-    },
+    waste,
 
     arrival: {
       title: t("Check-in & check-out", "Check-in e check-out", "An- und Abreise"),
@@ -110,7 +95,7 @@ function guideContent(language) {
       ),
       before: t("Before you leave", "Prima di partire", "Vor der Abreise"),
       checklist: [
-        t("Take out the trash and recycling.", "Portate fuori i rifiuti già separati.", "Bringen Sie den getrennten Müll hinaus."),
+        waste.leftovers,
         t("Turn off the AC and lights.", "Spegnete il climatizzatore e le luci.", "Schalten Sie Klimaanlage und Licht aus."),
         t("Close all windows and doors.", "Chiudete tutte le finestre e le porte.", "Schließen Sie alle Fenster und Türen."),
         t("Return the keys", "Riconsegnate le chiavi", "Schlüsselrückgabe") + " · " + pending,
@@ -164,6 +149,178 @@ function guideContent(language) {
         de: "Scannen für den Gästeführer",
       },
       button: "Print · Stampa · Drucken",
+    },
+  };
+}
+
+// These are the collections guests handle at Villa Gabi. Use Italian local time.
+// Weekdays run from 1 (Monday) to 7 (Sunday). Only put guest pickups in schedule.
+function recyclingContent(t) {
+  const evening = 20;
+  const deadline = 6;
+  const clock = hour => String(hour).padStart(2, "0") + ":00";
+  const bag = t("Bag only", "Solo sacco", "Nur den Sack");
+  const bin = t("Whole bin", "Bidone intero", "Ganze Tonne");
+  return {
+    title: t("Trash & recycling", "Raccolta differenziata", "Mülltrennung"),
+    service: "Capannori · ASCIT",
+    guide: t("Back to the guide", "Torna alla guida", "Zurück zum Gästeführer"),
+    sorting: t("Sorting", "Come separare", "Abfall sortieren"),
+    matches: count => t(`Matching categories: ${count}`, `Categorie trovate: ${count}`, `Passende Kategorien: ${count}`),
+    days: t("Collection days", "Giorni di raccolta", "Abholtage"),
+    day: t("Day", "Giorno", "Tag"),
+    material: t("Waste", "Rifiuti", "Abfallart"),
+    how: t("Put out", "Da esporre", "Bereitstellen"),
+    next: t("Next", "Prossimo ritiro", "Als Nächstes"),
+    deadline,
+    nextBy: day => t(
+      `By ${day} at ${clock(deadline)}`,
+      `Entro le ${clock(deadline)} di ${day.toLowerCase()}`,
+      `Bis ${day}, ${clock(deadline)} Uhr`
+    ),
+    schedule: [
+      [1, t("Monday", "Lunedì", "Montag"), "mixed"],
+      [2, t("Tuesday", "Martedì", "Dienstag"), "organic"],
+      [4, t("Thursday", "Giovedì", "Donnerstag"), "paper"],
+      [6, t("Saturday", "Sabato", "Samstag"), "organic"],
+    ],
+    timing: t(
+      `Put waste out after ${clock(evening)} the evening before or by ${clock(deadline)} on collection day.`,
+      `Esponete i rifiuti dopo le ${clock(evening)} della sera prima o entro le ${clock(deadline)} del giorno di raccolta.`,
+      `Stellen Sie den Abfall am Vorabend nach ${clock(evening)} Uhr oder am Abholtag bis ${clock(deadline)} Uhr bereit.`
+    ),
+    returnBins: t(
+      "Please bring emptied bins back onto the property.",
+      "Dopo lo svuotamento riportate i bidoni all’interno della proprietà.",
+      "Bitte holen Sie die leeren Tonnen wieder aufs Grundstück."
+    ),
+    hosts: t(
+      "Put glass in the outdoor glass bin and keep non-recyclables in the kitchen bins. We’ll take care of collection for both.",
+      "Mettete il vetro nel bidone esterno dedicato e lasciate il non riciclabile nei cestini in cucina. Al ritiro di entrambi pensiamo noi.",
+      "Glas kommt in die Glastonne draußen, Restmüll bleibt in den Eimern in der Küche. Um die Abholung von beidem kümmern wir uns."
+    ),
+    where: t("Collection point", "Punto di raccolta", "Abholstelle"),
+    location: t("At the top of the private lane", "In cima alla strada privata", "Am oberen Ende der Privatstraße"),
+    landmark: t(
+      "Leave bags or bins by the low wall shown here. Please don’t leave them at the villa gate.",
+      "Lasciate sacchi o bidoni accanto al muretto nella foto. Non lasciateli davanti al cancello della villa.",
+      "Stellen Sie Säcke oder Tonnen an die niedrige Mauer im Bild. Bitte nichts vor das Tor der Villa stellen."
+    ),
+    photo: t(
+      "The collection spot by the low wall, to the left of the white utility cabinets.",
+      "Il punto di raccolta accanto al muretto, a sinistra degli armadietti bianchi.",
+      "Abholstelle an der niedrigen Mauer links von den weißen Versorgungskästen."
+    ),
+    enlarge: t("Enlarge photo", "Ingrandisci la foto", "Bild vergrößern"),
+    sort: t("What goes where?", "Dove si butta?", "Was gehört wohin?"),
+    kitchen: t(
+      "In the kitchen cupboard there are two bins for food waste and two for non-recyclables.",
+      "Nel mobile della cucina trovate due bidoni per l’organico e due per il non riciclabile.",
+      "Im Küchenschrank stehen zwei Eimer für Bioabfall und zwei für Restmüll."
+    ),
+    outside: t(
+      "Outside you’ll find bins for glass, mixed packaging, paper and food waste.",
+      "All’esterno trovate i bidoni per vetro, multimateriale, carta e organico.",
+      "Draußen stehen die Tonnen für Glas, Verpackungen, Papier und Bioabfall."
+    ),
+    search: t("Find an item", "Cerca un rifiuto", "Abfall suchen"),
+    example: t("Try “pizza” or “foil”", "Es. pizza o stagnola", "Z. B. Pizza oder Alufolie"),
+    noResults: t("No match in the guide.", "Nessun risultato nella guida.", "Kein Eintrag im Ratgeber."),
+    excluded: t(
+      "Keep this item out of the bins shown below.",
+      "Non mettete questo rifiuto nei bidoni indicati qui sotto.",
+      "Dieser Abfall gehört nicht in die unten gezeigten Tonnen."
+    ),
+    contact: t("Ask Gianni", "Chiedete a Gianni", "Gianni fragen"),
+    yes: t("Yes", "Sì", "Ja"),
+    no: t("No", "No", "Nein"),
+    checkout: t("At check-out", "Al check-out", "Bei der Abreise"),
+    leftovers: t(
+      "Tie up any remaining food waste in compostable bags and leave them in the outdoor organic bin.",
+      "Chiudete l’organico rimasto in sacchetti compostabili e lasciateli nel bidone esterno dell’organico.",
+      "Verschließen Sie den restlichen Bioabfall in kompostierbaren Beuteln und legen Sie diese in die Biotonne draußen."
+    ),
+    special: t("Nappies, diapers & incontinence products", "Pannolini e pannoloni", "Windeln und Inkontinenzprodukte"),
+    specialNote: t(
+      "These need a separate collection on request. Please contact Gianni instead of using the household bins.",
+      "Non vanno nei bidoni di casa. La raccolta è dedicata e su richiesta. Contattate Gianni per organizzarla.",
+      "Bitte nicht in die Hausmülltonnen werfen. Wenden Sie sich für die separate Abholung an Gianni."
+    ),
+
+    // The Italian labels and colors match the bin guide in the villa.
+    bins: {
+      organic: {
+        name: t("Organic waste", "Organico", "Bioabfall"),
+        label: "Organico",
+        putOut: bin,
+        yes: t(
+          "Raw and cooked food scraps, fish, meat, bones, coffee grounds, tea bags, tissues, paper napkins and greasy paper, compostable cutlery, dishes and bags, corks and cold ash.",
+          "Avanzi di cucina cotti e crudi, pesce, carne, ossa, fondi di caffè, filtri di tè, fazzoletti e tovaglioli di carta anche unti, carta unta, posate, stoviglie e sacchetti compostabili, tappi di sughero e cenere fredda.",
+          "Rohe und gekochte Speisereste, Fisch, Fleisch, Knochen, Kaffeesatz, Teebeutel, Papiertaschentücher, Servietten und fettiges Papier, kompostierbares Besteck und Geschirr, kompostierbare Beutel, Korken und kalte Asche."
+        ),
+        no: t(
+          "Wet wipes, cigarette butts and non-compostable plastic bags.",
+          "Salviette umidificate, mozziconi di sigaretta e sacchetti di plastica non compostabili.",
+          "Feuchttücher, Zigarettenstummel und nicht kompostierbare Plastiktüten."
+        ),
+      },
+      mixed: {
+        name: t("Mixed packaging", "Multimateriale", "Verpackungen"),
+        label: "Multimateriale",
+        putOut: bag,
+        yes: t(
+          "Plastic bottles, detergent and shampoo bottles, cans, metal tins, metal and plastic caps, drink cartons (Tetra Pak), aluminium foil, plastic bags, disposable plastic plates and cups, tubes, plastic and polystyrene trays.",
+          "Bottiglie di plastica, flaconi di detersivo e shampoo, lattine, barattoli di metallo, tappi di metallo o plastica, Tetra Pak, carta stagnola, buste di plastica, piatti e bicchieri di plastica monouso, tubetti, vaschette di plastica o polistirolo.",
+          "Plastikflaschen, Waschmittel- und Shampooflaschen, Dosen, Deckel und Verschlüsse aus Metall oder Kunststoff, Getränkekartons (Tetra Pak), Alufolie, Plastiktüten, Einwegteller und -becher aus Plastik, Tuben, Kunststoff- und Styroporschalen."
+        ),
+        no: t(
+          "Objects that aren’t packaging, biodegradable or compostable plastic.",
+          "Oggetti che non sono imballaggi, plastica biodegradabile o compostabile.",
+          "Gegenstände, die keine Verpackung sind, biologisch abbaubare oder kompostierbare Kunststoffe."
+        ),
+      },
+      paper: {
+        name: t("Paper & cardboard", "Carta", "Papier und Pappe"),
+        label: "Carta",
+        putOut: bin,
+        yes: t(
+          "Scrap paper, newspapers, books, notebooks, paper bags, cardboard packaging and pizza boxes. Please flatten all packaging.",
+          "Carta straccia, giornali, libri, quaderni, sacchetti di carta, imballaggi di cartone e cartoni per pizza. Schiacciate sempre gli imballaggi.",
+          "Altpapier, Zeitungen, Bücher, Hefte, Papiertüten, Kartonverpackungen und Pizzakartons. Bitte alle Verpackungen flach drücken."
+        ),
+        no: t(
+          "Plastic-coated paper, baking paper, greaseproof paper, aluminium foil or drink cartons (Tetra Pak).",
+          "Carta plastificata, carta da forno, carta oleata, carta stagnola e Tetra Pak.",
+          "Kunststoffbeschichtetes Papier, Backpapier, Butterbrotpapier, Alufolie und Getränkekartons (Tetra Pak)."
+        ),
+      },
+      glass: {
+        name: t("Glass", "Vetro", "Glas"),
+        label: "Vetro",
+        putOut: t("Outdoor glass bin", "Bidone esterno", "Glastonne draußen"),
+        yes: t("Glass bottles, jars, flasks and glass containers.", "Bottiglie, vasetti, fiaschi e barattoli di vetro.", "Glasflaschen, Einmachgläser, Glasflakons und Glasbehälter."),
+        no: t(
+          "Drinking glasses, crystal, ceramics, porcelain, light bulbs, fluorescent tubes, mirrors, demijohns or Pyrex dishes.",
+          "Bicchieri, cristallo, ceramica, porcellana, lampadine, tubi al neon, specchi, damigiane e pirofile in Pyrex.",
+          "Trinkgläser, Kristallglas, Keramik, Porzellan, Glühlampen, Leuchtstoffröhren, Spiegel, Glasballons und Pyrex-Formen."
+        ),
+        note: t(
+          "Remove lids and caps. Plastic and metal go with mixed packaging, cork with organic waste.",
+          "Togliete tappi e coperchi. Plastica e metallo nel multimateriale, sughero nell’organico.",
+          "Deckel und Verschlüsse abnehmen. Kunststoff und Metall kommen zu den Verpackungen, Kork zum Bioabfall."
+        ),
+      },
+      residual: {
+        name: t("Non-recyclables", "Non riciclabile", "Restmüll"),
+        label: "Non riciclabile",
+        putOut: t("Keep indoors", "Solo in casa", "Bleibt im Haus"),
+        yes: t(
+          "Plastic-coated paper, CDs, DVDs, VHS tapes, ceramics, porcelain, crystal, cosmetics, cotton buds, small rigid plastic objects, razor blades, adhesive tape, pens, toothbrushes, sponges, cigarette butts, plastic and metal cutlery.",
+          "Carta plastificata, CD, DVD, VHS, ceramica, porcellana, cristallo, cosmetici, cotton fioc, piccoli oggetti di plastica rigida, lamette da barba, nastro adesivo, penne, spazzolini, spugne, mozziconi di sigaretta, posate di plastica o metallo.",
+          "Kunststoffbeschichtetes Papier, CDs, DVDs, VHS-Kassetten, Keramik, Porzellan, Kristallglas, Kosmetik, Wattestäbchen, kleine Hartplastikgegenstände, Rasierklingen, Klebeband, Stifte, Zahnbürsten, Schwämme, Zigarettenstummel, Plastik- und Metallbesteck."
+        ),
+        no: t("Anything that belongs in the other bins.", "Tutto ciò che si può differenziare.", "Alles, was in die anderen Tonnen gehört."),
+      },
     },
   };
 }

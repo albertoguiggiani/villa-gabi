@@ -1,6 +1,6 @@
 # Villa Gabi · Lucca
 
-[Guest guide](https://albertoguiggiani.github.io/villa-gabi/) · [Printable QR card](https://albertoguiggiani.github.io/villa-gabi/qr-print.html)
+[Guest guide](https://albertoguiggiani.github.io/villa-gabi/) · [Recycling guide](https://albertoguiggiani.github.io/villa-gabi/recycling.html) · [Printable QR card](https://albertoguiggiani.github.io/villa-gabi/qr-print.html)
 
 The guide is a static site in English, Italian and German. Open `index.html` in a browser to preview it. No build, package installation or server is required. GitHub Pages publishes the root of `main`. Keep `.nojekyll` at the root so Pages serves these files without Jekyll processing.
 
@@ -10,7 +10,15 @@ Edit `content.js`. It holds the property information, translations and print cap
 
 Everything published here, including Git history, is public. Use only the dedicated property contacts. Keep guest records, personal contacts, security instructions and private credentials out of the repository.
 
-Before publishing, open each language on a narrow screen, expand the sections and check the call, WhatsApp and Maps destinations. Try the copy button over HTTPS. If clipboard access is blocked, the guide selects the network name for manual copying.
+### Recycling
+
+Edit `recyclingContent` in `content.js`. The two pages share the same schedule and check-out instructions.
+
+- Keep `schedule` in weekday order, with just the pickups guests put out. Each row gives the weekday number (Monday is 1), its translated name and the matching key from `bins`. Glass and residual waste are collected by the hosts.
+- `evening` and `deadline` set the hours in local Italian time. The next pickup advances at the deadline in Europe/Rome. The guide repeats the regular week and has no holiday exceptions.
+- Edit the examples in each bin's `yes`, `no` and optional `note` fields to update both the instructions and the item search. The Italian bin labels are searchable in all three languages.
+
+Before publishing, open each language on a narrow screen, compare the next collection on both pages, and try searching for “pizza”, “Tetra Pak” and “Pyrex”. Expand the house sections and check the call, WhatsApp and Maps destinations. Try the copy button over HTTPS. If clipboard access is blocked, the guide selects the network name for manual copying.
 
 ## Print the card
 
@@ -20,4 +28,6 @@ Open the print link above and print at 100% on A4 or US Letter with browser head
 
 ## Assets
 
-The Tuscan landscape is an illustration. DM Sans and EB Garamond are served locally with their SIL Open Font Licenses in `assets/fonts/`.
+The villa illustration, wordmark and icon come from the family’s Villa Gabi artwork. The collection-point image is an AI-edited version of the supplied reference. When replacing `assets/collection-point.webp`, check the description in `content.js`, the image dimensions in `recycling.js` and the marker position in `.photo .pin` in `recycling.css`.
+
+DM Sans and EB Garamond are served locally with their SIL Open Font Licenses in `assets/fonts/`.

@@ -14,16 +14,16 @@ main {
   width: min(5in, 92vw);
   aspect-ratio: 5 / 7;
   padding: 1.8em .6em;
-  border: 1px solid var(--olive);
-  outline: 1px solid #aeb290;
+  border: 1px solid var(--blue);
+  outline: 1px solid #a4bbbf;
   outline-offset: -.55em;
-  color: var(--olive);
+  color: var(--blue);
   background: white;
   font-size: min(3.2vw, 12pt);
   break-inside: avoid;
 }
-.sprig { width: 3.3em; height: auto; }
-h1 { margin: .14em 0; font-size: 4em; }
+h1 { margin: 0; font-size: 1em; }
+h1 img { display: block; width: 16em; height: auto; filter: brightness(1.07); }
 .code, .code img { display: block; width: 16.5em; }
 .lines { text-align: center; font: 1.45em/1.35 var(--serif); }
 .lines::before, .lines::after {
@@ -40,5 +40,7 @@ h1 { margin: .14em 0; font-size: 4em; }
   :root { background: white; }
   body { min-height: 0; padding: 0; display: block; }
   main { width: 5in; height: 7in; margin: 1in auto 0; font-size: 12pt; }
+  /* The 41-module QR, including its quiet zone, prints at five points per module. */
+  .code, .code img { width: 205pt; }
   button.primary { display: none; }
 }
