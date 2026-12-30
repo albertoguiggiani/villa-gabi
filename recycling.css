@@ -79,15 +79,31 @@
 .bin-locations { display: grid; gap: .85rem; margin-bottom: 1.3rem; }
 .find-item {
   margin-bottom: 1rem;
-  border: 1px solid #b1bdbe;
+  border: 1px solid #839396;
   border-radius: .8rem;
   padding-inline: 1rem;
-  background: white;
+  background: var(--paper);
   color: var(--blue);
   cursor: text;
 }
 .find-item:focus-within { outline: 2px solid var(--blue); outline-offset: 1px; }
-.find-item input { width: 100%; min-width: 0; flex: 1; height: 3.1rem; border: 0; padding: 0; outline: none; font: inherit; color: var(--ink); cursor: text; }
+.find-item input {
+  /* The label paints the entire field, including the space behind the icon. */
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+  height: 3.1rem;
+  font: inherit;
+  color: var(--ink);
+  cursor: text;
+}
 .find-item input::placeholder { color: var(--muted); }
 .bin + .bin { margin-top: .6rem; }
 .bin summary { gap: .8rem; padding: 1rem; }
