@@ -37,13 +37,16 @@ function guideContent(language) {
       title: t("Wi-Fi", "Wi-Fi", "WLAN"),
       provider: "Starlink",
       network: "VillaGabi",
-      password: "[TBD_WIFI_PASSWORD]", // Only use a value approved for public display.
       networkLabel: t("Network", "Rete", "Netzwerk"),
-      passwordLabel: t("Password", "Password", "Passwort"),
-      copy: t("Copy password", "Copia password", "Passwort kopieren"),
-      copied: t("Copied", "Copiata", "Kopiert"),
-      manual: t("Select the password and copy it manually.", "Selezionate la password e copiatela manualmente.", "Bitte das Passwort markieren und manuell kopieren."),
-      pending: t("Ask Gianni for the Wi-Fi details.", "Chiedete a Gianni i dati del Wi-Fi.", "Bitte fragen Sie Gianni nach den WLAN-Daten."),
+      instructions: t(
+        "Scan the Wi-Fi QR code on the printed guide in the villa to connect. The password is printed there too.",
+        "Per connettervi, scansionate il codice QR del Wi-Fi sulla guida stampata in villa. Lì trovate anche la password.",
+        "Scannen Sie den WLAN-QR-Code auf dem gedruckten Infoblatt in der Villa. Dort finden Sie auch das Passwort."
+      ),
+      copy: t("Copy network name", "Copia nome della rete", "Netzwerknamen kopieren"),
+      copied: t("Copied", "Copiato", "Kopiert"),
+      manual: t("Select the network name and copy it manually.", "Selezionate il nome della rete e copiatelo manualmente.", "Bitte den Netzwerknamen markieren und manuell kopieren."),
+      help: t("Need help? Message Gianni", "Serve aiuto? Scrivete a Gianni", "Fragen? Schreiben Sie Gianni"),
       close: t("Close", "Chiudi", "Schließen"),
     },
 

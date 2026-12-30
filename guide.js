@@ -105,10 +105,11 @@ function setupWifi(wifi, contact) {
   dialog.innerHTML = `
     <button class="close" aria-label="${wifi.close}" autofocus>${icon("close")}</button>
     ${icon("wifi")}<h2 id="wifi-title">${wifi.provider} ${wifi.title}</h2>
-    ${fields([[wifi.networkLabel, wifi.network], [wifi.passwordLabel, wifi.password]])}
+    <p>${wifi.instructions}</p>
+    ${fields([[wifi.networkLabel, wifi.network]])}
     <button class="primary copy-button">${icon("copy")}${wifi.copy}</button>
     <p role="status"></p>
-    ${wifi.password.startsWith("[TBD") ? `<p><a href="${contact}">${wifi.pending}</a></p>` : ""}`;
+    <p><a href="${contact}">${wifi.help}</a></p>`;
 
   $("#show-wifi").onclick = () => dialog.showModal();
   $("button.close").onclick = () => dialog.close();
@@ -116,13 +117,13 @@ function setupWifi(wifi, contact) {
   const status = $('dialog [role="status"]');
   button.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(wifi.password);
+      await navigator.clipboard.writeText(wifi.network);
       button.innerHTML = icon("tick") + wifi.copied;
       status.textContent = wifi.copied;
       status.className = "visually-hidden";
     } catch {
       const selection = window.getSelection();
-      selection.selectAllChildren($("dialog dl div:last-child dd"));
+      selection.selectAllChildren($("dialog dd"));
       status.className = "";
       status.textContent = wifi.manual;
     }

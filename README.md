@@ -10,9 +10,11 @@ Edit `content.js`. It holds the property information, translations and print cap
 
 Everything published here, including Git history, is public. Use only the dedicated property contacts. Keep guest records, personal contacts, security instructions and private credentials out of the repository.
 
-Before publishing, open each language on a narrow screen, expand the sections and check the call, WhatsApp and Maps destinations. Try the copy button over HTTPS. If clipboard access is blocked, the guide selects the password for manual copying.
+Before publishing, open each language on a narrow screen, expand the sections and check the call, WhatsApp and Maps destinations. Try the copy button over HTTPS. If clipboard access is blocked, the guide selects the network name for manual copying.
 
 ## Print the card
+
+The public print page contains only the guest guide code. Keep the combined A4 sheet with the Wi-Fi code outside this repository.
 
 Open the print link above and print at 100% on A4 or US Letter with browser headers and footers off. Trim to the 5 × 7 inch frame and test a scan before displaying it. The QR image is local and contains only the guest guide URL. If the site moves, update `property.url` and regenerate `assets/guide-qr.svg` for the same address.
 
