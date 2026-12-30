@@ -2,11 +2,13 @@
 
 [Guest guide](https://albertoguiggiani.github.io/villa-gabi/) · [Recycling guide](https://albertoguiggiani.github.io/villa-gabi/recycling.html) · [Printable QR card](https://albertoguiggiani.github.io/villa-gabi/qr-print.html)
 
-The guide is a static site in English, Italian and German. Open `index.html` in a browser to preview it. No build, package installation or server is required. GitHub Pages publishes the root of `main`. Keep `.nojekyll` at the root so Pages serves these files without Jekyll processing.
+The guide is a static site in English, Italian, German, French and Spanish. Open `index.html` in a browser to preview it. No build, package installation or server is required. GitHub Pages publishes the root of `main`. Keep `.nojekyll` at the root so Pages serves these files without Jekyll processing.
 
 ## Update the guide
 
-Edit `content.js`. It holds the property information, translations and print captions. Look for `pending` to find missing details. Replace it with a quoted value shared by all languages or with a translation such as `t("Monday", "Lunedì", "Montag")`. For a shop or restaurant, update both its name and the Maps search or URL in the same row.
+Edit `content.js`. It holds the property information, translations and print captions. Look for `pending` to find missing details. Replace it with a quoted value shared by all languages or with a translation in the order EN, IT, DE, FR, ES, such as `t("Monday", "Lunedì", "Montag", "Lundi", "Lunes")`. For a shop or restaurant, update both its name and the Maps search or URL in the same row.
+
+Guests can choose a language at the top of either page. The guide remembers the selection in the browser. On a first visit it checks the browser’s preferred languages and falls back to English. To share a particular language, append `?lang=en`, `?lang=it`, `?lang=de`, `?lang=fr` or `?lang=es` to the guide or recycling URL.
 
 Everything published here, including Git history, is public. Use only the dedicated property contacts. Keep guest records, personal contacts, security instructions and private credentials out of the repository.
 
@@ -16,7 +18,7 @@ Edit `recyclingContent` in `content.js`. The two pages share the same schedule a
 
 - Keep `schedule` in weekday order, with just the pickups guests put out. Each row gives the weekday number (Monday is 1), its translated name and the matching key from `bins`. Glass and residual waste are collected by the hosts.
 - `evening` and `deadline` set the hours in local Italian time. The next pickup advances at the deadline in Europe/Rome. The guide repeats the regular week and has no holiday exceptions.
-- Edit the examples in each bin's `yes`, `no` and optional `note` fields to update both the instructions and the item search. The Italian bin labels are searchable in all three languages.
+- Edit the examples in each bin's `yes`, `no` and optional `note` fields to update both the instructions and the item search. The Italian bin labels are searchable in all five languages.
 
 Before publishing, open each language on a narrow screen, compare the next collection on both pages, and try searching for “pizza”, “Tetra Pak” and “Pyrex”. Expand the house sections and check the call, WhatsApp and Maps destinations. Try the copy button over HTTPS. If clipboard access is blocked, the guide selects the network name for manual copying.
 

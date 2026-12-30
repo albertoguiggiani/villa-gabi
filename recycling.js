@@ -29,7 +29,7 @@ function collectionPoint(waste) {
   </section>`;
 }
 
-function binGuide(waste, contact) {
+function binGuide({ waste, message }, contact) {
   return `<section id="sorting" aria-labelledby="sorting-title">
     <h2 id="sorting-title">${waste.sort}</h2>
     <div class="bin-locations">
@@ -41,7 +41,7 @@ function binGuide(waste, contact) {
       <input type="search" placeholder="${waste.example}" autocomplete="off">
     </label>
     <p class="visually-hidden" role="status"></p>
-    <p class="search-help" hidden><span></span> <a href="${contact}">${waste.contact}</a></p>
+    <p class="search-help" hidden><span></span> <a href="${contact}">${message}</a></p>
     <div id="bins">${Object.entries(waste.bins).map(([key, bin]) => `
       <details id="${key}" class="bin ${key}">
         <summary>
@@ -60,7 +60,7 @@ function binGuide(waste, contact) {
     <aside class="special">
       <h3>${waste.special}</h3>
       <p>${waste.specialNote}</p>
-      <a class="map" href="${contact}">${icon("whatsapp")} ${waste.contact}</a>
+      <a class="map" href="${contact}">${icon("whatsapp")} ${message}</a>
     </aside>
   </section>`;
 }
@@ -127,7 +127,7 @@ startGuide((data, tel, contact) => {
       <p>${waste.hosts}</p>
       <p><strong>${waste.checkout}</strong> · ${waste.leftovers}</p>
     </div>
-    ${binGuide(waste, contact)}
+    ${binGuide(data, contact)}
     <a class="return-link" href="${home}">${icon("arrow")} ${waste.guide}</a>`;
   for (const key of openBins) document.getElementById(key).open = true;
   setupSearch(waste);

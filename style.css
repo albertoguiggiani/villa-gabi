@@ -51,10 +51,10 @@ header {
   border-bottom: 1px solid #47422318;
 }
 .bar, #languages { display: flex; align-items: center; }
-.bar { justify-content: space-between; min-height: var(--header); }
-.brand { width: min(41vw, 9.5rem); }
+.bar { justify-content: space-between; min-height: var(--header); gap: .75rem; }
+.brand { width: min(41vw, 9.5rem); min-width: 0; }
 .brand img { display: block; width: 100%; height: auto; }
-#languages { font-size: .84rem; font-weight: 650; color: var(--blue); }
+#languages { flex: none; font-size: .84rem; font-weight: 650; color: var(--blue); }
 #languages .icon { display: none; }
 #languages button { min-width: 44px; min-height: 44px; border-radius: 50%; position: relative; }
 #languages button[aria-pressed=true] { color: white; }
@@ -65,6 +65,11 @@ header {
   inset: 4px;
   background: var(--blue);
   border-radius: 50%;
+}
+@media (max-width: 23.25rem) {
+  :root { --header: 5.25rem; }
+  .bar { flex-direction: column; justify-content: center; gap: 0; padding-top: .35rem; }
+  .brand { width: 7.5rem; }
 }
 
 .hero {

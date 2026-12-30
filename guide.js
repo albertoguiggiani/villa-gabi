@@ -52,11 +52,11 @@ function renderSections(data, tel) {
       <p>${emergency.hospitalName}<br>${emergency.hospitalAddress}</p>
       ${mapLink(emergency.hospitalName + ", " + emergency.hospitalAddress, data.maps)}
       <h3>${data.contact}</h3>
-      <a href="${tel}">${property.host} · ${property.phone}</a>`),
+      <a href="${tel}">${property.phone}</a>`),
   ].join("");
 }
 
-function setupWifi(wifi, contact) {
+function setupWifi({ wifi, message }, contact) {
   dialog.innerHTML = `
     <button class="close" aria-label="${wifi.close}" autofocus>${icon("close")}</button>
     ${icon("wifi")}<h2 id="wifi-title">${wifi.provider} ${wifi.title}</h2>
@@ -64,7 +64,7 @@ function setupWifi(wifi, contact) {
     ${fields([[wifi.networkLabel, wifi.network]])}
     <button class="primary copy-button">${icon("copy")}${wifi.copy}</button>
     <p role="status"></p>
-    <p><a href="${contact}">${wifi.help}</a></p>`;
+    <p>${wifi.help} <a href="${contact}">${message}</a></p>`;
 
   $("#show-wifi").onclick = () => dialog.showModal();
   $("button.close").onclick = () => dialog.close();
@@ -97,7 +97,7 @@ startGuide((data, tel, contact) => {
     <a href="${property.maps}">${icon("pin")}${data.location}</a>`;
   $(".actions").setAttribute("aria-label", data.actions);
   $(".actions").innerHTML = `
-    <a href="${contact}">${icon("whatsapp")}<span>${data.whatsapp} ${property.host}</span></a>
+    <a href="${contact}" aria-label="${data.message}">${icon("whatsapp")}<span>${data.whatsapp}</span></a>
     <a href="${tel}">${icon("phone")}<span>${data.call}</span></a>
     <a href="${property.maps}">${icon("directions")}<span>${data.directions}</span></a>
     <button id="show-wifi">${icon("wifi")}<span>${wifi.title}</span></button>`;
@@ -109,5 +109,5 @@ startGuide((data, tel, contact) => {
   for (const id of expanded) document.getElementById(id).open = true;
   document.querySelectorAll("#arrival input").forEach((el, i) => el.checked = !!checked[i]);
 
-  setupWifi(wifi, contact);
+  setupWifi(data, contact);
 });
