@@ -28,6 +28,8 @@ Open the print link above and print at 100% on A4 or US Letter with browser head
 
 ## Assets
 
-The villa illustration, wordmark and icon come from the family’s Villa Gabi artwork. The collection-point image is an AI-edited version of the supplied reference. When replacing `assets/collection-point.webp`, check the description in `content.js`, the image dimensions in `recycling.js` and the marker position in `.photo .pin` in `recycling.css`.
+The website uses transparent WebP copies of the family artwork in `assets/villa-wordmark.webp` and `assets/villa-illustration.webp`. Preserve the transparency so the page background shows through on iPhone. The print card uses the full logo in `assets/villa-gabi.webp`.
+
+The collection-point image is an AI-edited version of the supplied reference. When replacing `assets/collection-point.webp`, check the description in `content.js`, the image dimensions in `recycling.js` and the marker position in `.photo .pin` in `recycling.css`.
 
 DM Sans and EB Garamond are served locally with their SIL Open Font Licenses in `assets/fonts/`.
