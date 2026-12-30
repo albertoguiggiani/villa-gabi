@@ -2,7 +2,7 @@
 
 [Guest guide](https://albertoguiggiani.github.io/villa-gabi/) · [Printable QR card](https://albertoguiggiani.github.io/villa-gabi/qr-print.html)
 
-The guide is a static site in English, Italian and German. Open `index.html` in a browser to preview it. No build, package installation or server is required. GitHub Pages publishes the root of `main`.
+The guide is a static site in English, Italian and German. Open `index.html` in a browser to preview it. No build, package installation or server is required. GitHub Pages publishes the root of `main`. Keep `.nojekyll` at the root so Pages serves these files without Jekyll processing.
 
 ## Update the guide
 
