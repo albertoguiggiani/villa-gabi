@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f2">
+  <meta name="robots" content="noindex">
+  <title>Villa Gabi · QR</title>
+  <link rel="icon" href="assets/olive.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="print.css">
+  <script src="content.js"></script>
+</head>
+<body>
+  <main>
+    <img class="sprig" src="assets/olive.svg" alt="" width="56" height="56">
+    <h1></h1>
+    <a class="code"><img src="assets/guide-qr.svg" alt="QR"></a>
+    <div class="lines"></div>
+    <a class="url"></a>
+  </main>
+  <button class="primary"></button>
+  <script>
+    const { property, print: card } = guideContent("en");
+    document.querySelector("h1").textContent = property.name;
+    document.querySelector(".code").href = property.url;
+    for (const [lang, text] of Object.entries(card.lines)) {
+      const line = document.createElement("p");
+      line.lang = lang;
+      line.textContent = text;
+      document.querySelector(".lines").append(line);
+    }
+    const url = document.querySelector(".url");
+    url.href = property.url;
+    url.textContent = property.url.replace("https://", "");
+    const button = document.querySelector("button");
+    button.textContent = card.button;
+    button.onclick = () => window.print();
+  </script>
+</body>
+</html>
